@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por que a maioria das automações falha | Rodrigo Ferreira</title>
+  <meta name="description" content="A diferença entre criar robôzinhos desconectados e montar um sistema que realmente funciona enquanto você dorme. Aprenda os três tipos de automação que dão errado." />
+  <meta name="author" content="Rodrigo Ferreira" />
+  <meta property="og:title" content="Por que a maioria das automações falha | Rodrigo Ferreira" />
+  <meta property="og:description" content="A diferença entre criar scripts desconectados e desenhar workflows sistêmicos de alto desempenho." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' },
+            dark: { DEFAULT: '#050505', card: '#0a0a0a', surface: '#121212' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="antialiased relative min-h-screen">
+  <div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="stars-bg absolute inset-0"></div>
+    <div class="ambient-glow-1"></div>
+  </div>
+
+  <nav class="fixed top-0 inset-x-0 z-50 bg-[#050505]/60 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-xl font-display font-medium text-white tracking-tight flex items-center gap-2">
+        <i data-lucide="hexagon" class="text-brand-500 w-5 h-5"></i> RF.
+      </a>
+      <a href="../index.html#blog" class="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar aos artigos
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 pt-32 pb-24">
+    <article class="max-w-3xl mx-auto px-6">
+
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-widest text-brand-400 font-mono">Operações</span>
+          <span class="text-xs text-neutral-500 font-mono">7 min de leitura</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-light text-white leading-tight tracking-tight mb-6">
+          Por que a maioria das <br/><em class="text-gradient not-italic">automações falha</em>
+        </h1>
+        <p class="text-xl text-neutral-400 font-light leading-relaxed max-w-2xl">
+          A diferença entre criar robôzinhos desconectados e montar um sistema que realmente funciona enquanto você dorme.
+        </p>
+        <div class="mt-8 pt-8 border-t border-white/5 flex items-center gap-4">
+          <img src="../assets/images/perfil-avatar.jpg" alt="Rodrigo Ferreira" class="w-12 h-12 rounded-full object-cover object-top border border-white/10" onerror="this.style.display='none'">
+          <div>
+            <p class="text-white text-sm font-medium">Rodrigo Ferreira</p>
+            <p class="text-neutral-500 text-xs font-mono">Abril 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-custom text-neutral-300 text-lg font-light leading-[1.85]">
+
+        <p>
+          Automação é a promessa mais sedutora do mundo dos negócios. "Coloca um robô ali, automatiza aqui, e pronto - você vai poder trabalhar na praia tomando água de coco enquanto a máquina faz tudo." Bonito demais pra ser verdade, né? Porque é.
+        </p>
+
+        <p>
+          Não me entenda mal - automação funciona. E funciona muito bem. O problema não é a ideia, é a execução. A maioria das empresas automatiza a coisa errada, do jeito errado, na hora errada. E depois fica se perguntando por que o robô parou de funcionar numa terça-feira às 3 da manhã e ninguém sabe consertar.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O pecado original: automatizar a bagunça</h2>
+
+        <p>
+          Vou contar um segredo que ninguém gosta de ouvir: se o seu processo é uma zona quando feito por gente, ele vai ser uma zona automatizada quando feito por máquina. Só que mais rápido. Parabéns, agora você produz caos em escala industrial.
+        </p>
+
+        <p>
+          O primeiro passo antes de automatizar qualquer coisa é se fazer uma pergunta simples e dolorosa: "esse processo faz sentido do jeito que está?" Na maioria das vezes, a resposta é "mais ou menos" - o que no mundo real significa "não, mas a gente se acostumou".
+        </p>
+
+        <blockquote>
+          "Automatizar um processo ruim não cria um processo bom. Cria um processo ruim que roda sozinho e mais rápido."
+        </blockquote>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">Os três tipos de automação que dão errado</h2>
+
+        <p>
+          <strong class="text-white font-medium">A automação "tapa-buraco".</strong> É aquela que nasce de um desespero: "a gente precisa resolver isso rápido". Alguém cria um script às pressas, funciona por duas semanas, e depois vira aquele arquivo misterioso que ninguém sabe o que faz mas todo mundo tem medo de apagar. Resultado: ao invés de uma dor de cabeça, agora são duas.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">A automação "porque todo mundo está fazendo".</strong> Essa é clássica. O concorrente automatizou, o cara do LinkedIn postou sobre, e agora a diretoria quer também. Sem saber exatamente o quê ou por quê - mas quer. É como comprar um equipamento de academia de R$ 10 mil e usar como cabide. O investimento está lá, o resultado... nem tanto.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">A automação "ilha deserta".</strong> Essa é traiçoeira. Você automatiza uma tarefa isolada e ela funciona lindamente. Mas ela não conversa com nada ao redor. O vendedor automatizou os e-mails, mas o financeiro continua lançando na mão. Cada pedaço funciona sozinho, mas o conjunto continua tropeçando.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O que separa automação boa de automação de mentirinha</h2>
+
+        <p>
+          Depois de ver muita automação nascer, crescer, e às vezes morrer tristemente, percebi que as que funcionam de verdade compartilham três características:
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Ela resolve um problema real.</strong> Não um problema inventado pra justificar o projeto. Estou falando daquela tarefa que consome horas da equipe toda semana, que todo mundo reclama, e que quando dá errado causa um efeito dominó. Começa por aí.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Ela é pensada como parte de um sistema.</strong> Uma boa automação não funciona sozinha - ela se encaixa no fluxo geral da empresa como uma peça de quebra-cabeça. Quando o pedido entra, a automação faz a parte dela, passa pro próximo passo, e tudo flui. Se uma peça não encaixa nas outras, não adianta ela ser perfeita isoladamente.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Alguém entende como ela funciona.</strong> Isso parece óbvio, mas não é. A quantidade de automação que depende de "aquele estagiário que saiu em 2023" é assustadora. Se só uma pessoa entende, não é automação - é refém. Monte algo que possa ser explicado, mantido e ajustado por mais gente.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O caminho que realmente funciona</h2>
+
+        <p>
+          Não existe receita mágica, mas existe método. Comece pequeno, com algo que doa de verdade e que todo mundo concorde que precisa mudar. Mapeie o processo atual - do jeito que ele realmente é, não do jeito que o manual diz que deveria ser. Limpe o que estiver confuso. Depois, e só depois, automatize.
+        </p>
+
+        <p>
+          Quando a automação nasce de um processo bem entendido e bem desenhado, ela não dá dor de cabeça. Ela simplesmente... funciona. E quando funciona direito, é a coisa mais bonita do mundo corporativo. A equipe para de reclamar, os números melhoram, e você pode, de fato, tomar aquela água de coco com um pouco mais de tranquilidade.
+        </p>
+
+        <p>
+          Mas a água de coco é opcional. O método, não.
+        </p>
+
+        <div class="mt-16 pt-8 border-t border-white/5">
+          <p class="text-neutral-500 text-base italic">
+            Se você leu até aqui e identificou pelo menos um desses padrões na sua empresa (eu sei que identificou), pode ser uma boa hora pra gente trocar uma ideia. Eu prometo que não vou tentar te vender nada - só vou te ajudar a enxergar onde está o gargalo e se vale a pena mexer nele.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-16 glass-card p-8 md:p-12 rounded-3xl text-center">
+        <h3 class="text-2xl font-display font-light text-white mb-4">Quer parar de apagar incêndio?</h3>
+        <p class="text-neutral-400 text-sm mb-8">Vamos conversar sobre automação que funciona de verdade.</p>
+        <a href="../index.html#contato" class="inline-block px-8 py-3.5 rounded-full bg-gradient-to-t from-orange-600 to-orange-500 text-[#2c1306] font-semibold text-sm shadow-[0_0_30px_-5px_rgba(249,115,22,0.4)] hover:scale-105 transition-transform">
+          Agendar conversa
+        </a>
+      </div>
+
+      <div class="mt-16 grid md:grid-cols-2 gap-6">
+        <a href="artigo1.html" class="glass-card p-6 rounded-2xl flex items-center gap-4 group hover:border-brand-500/30 transition-all">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-neutral-500 group-hover:text-brand-400 group-hover:-translate-x-1 transition-all"></i>
+          <div>
+            <span class="text-xs text-neutral-500 font-mono uppercase">Artigo anterior</span>
+            <p class="text-white text-sm font-medium mt-1 group-hover:text-brand-400 transition-colors">Como estruturar dados antes de pensar em IA</p>
+          </div>
+        </a>
+        <a href="artigo3.html" class="glass-card p-6 rounded-2xl flex items-center justify-between group hover:border-brand-500/30 transition-all">
+          <div>
+            <span class="text-xs text-neutral-500 font-mono uppercase">Próximo artigo</span>
+            <p class="text-white text-sm font-medium mt-1 group-hover:text-brand-400 transition-colors">Dashboards que executivos realmente leem</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-neutral-500 group-hover:text-brand-400 group-hover:translate-x-1 transition-all"></i>
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between">
+      <span class="text-xs text-neutral-500 font-mono">&copy; 2026 Rodrigo Ferreira</span>
+      <a href="../index.html" class="text-xs text-neutral-500 hover:text-white transition-colors font-mono">Voltar ao início</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

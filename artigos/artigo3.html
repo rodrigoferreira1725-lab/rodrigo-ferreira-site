@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construindo dashboards que os executivos realmente leem | Rodrigo Ferreira</title>
+  <meta name="description" content="Deixando os painéis inúteis para trás e focando no que realmente importa na hora de decidir. Três princípios para dashboards que funcionam." />
+  <meta name="author" content="Rodrigo Ferreira" />
+  <meta property="og:title" content="Construindo dashboards que os executivos realmente leem | Rodrigo Ferreira" />
+  <meta property="og:description" content="Deixando os painéis inúteis para trás e focando no que realmente importa na hora de decidir." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' },
+            dark: { DEFAULT: '#050505', card: '#0a0a0a', surface: '#121212' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="antialiased relative min-h-screen">
+  <div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="stars-bg absolute inset-0"></div>
+    <div class="ambient-glow-1"></div>
+  </div>
+
+  <nav class="fixed top-0 inset-x-0 z-50 bg-[#050505]/60 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-xl font-display font-medium text-white tracking-tight flex items-center gap-2">
+        <i data-lucide="hexagon" class="text-brand-500 w-5 h-5"></i> RF.
+      </a>
+      <a href="../index.html#blog" class="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar aos artigos
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 pt-32 pb-24">
+    <article class="max-w-3xl mx-auto px-6">
+
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-widest text-brand-400 font-mono">Analytics</span>
+          <span class="text-xs text-neutral-500 font-mono">6 min de leitura</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-light text-white leading-tight tracking-tight mb-6">
+          Construindo dashboards que os executivos <em class="text-gradient not-italic">realmente leem</em>
+        </h1>
+        <p class="text-xl text-neutral-400 font-light leading-relaxed max-w-2xl">
+          Deixando os painéis inúteis para trás e focando no que realmente importa na hora de decidir.
+        </p>
+        <div class="mt-8 pt-8 border-t border-white/5 flex items-center gap-4">
+          <img src="../assets/images/perfil-avatar.jpg" alt="Rodrigo Ferreira" class="w-12 h-12 rounded-full object-cover object-top border border-white/10" onerror="this.style.display='none'">
+          <div>
+            <p class="text-white text-sm font-medium">Rodrigo Ferreira</p>
+            <p class="text-neutral-500 text-xs font-mono">Abril 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-custom text-neutral-300 text-lg font-light leading-[1.85]">
+
+        <p>
+          Eu preciso confessar uma coisa: já construí dashboards horríveis. Daqueles com 47 gráficos, 12 cores diferentes, e um rodapé que nem eu entendia. No dia da apresentação, o diretor olhou pra tela, fez uma pausa dramática, e disse: "legal, mas... o que exatamente eu faço com essa informação?"
+        </p>
+
+        <p>
+          Naquele dia eu aprendi a lição mais valiosa da minha carreira em dados: um dashboard não é uma obra de arte pra impressionar. É uma ferramenta pra ajudar alguém a tomar uma decisão. Se a pessoa olha pro painel e não sabe o que fazer a seguir, o dashboard falhou. Ponto.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O cemitério dos dashboards esquecidos</h2>
+
+        <p>
+          Toda empresa tem um. Aquela pastinha cheia de painéis que alguém criou com muito carinho, mostrou em uma reunião, recebeu aplausos educados, e nunca mais foi aberto. Está lá, atualizado automaticamente todos os dias, sendo lido por exatamente zero pessoas. Um monumento ao desperdício de tempo.
+        </p>
+
+        <p>
+          E por que isso acontece? Porque a maioria dos dashboards é construída de trás pra frente. Alguém junta todos os dados disponíveis, faz gráficos bonitos, e reza pra que façam sentido pra alguém. É o equivalente a abrir a geladeira, jogar tudo na panela, e chamar de receita. Pode até funcionar às vezes, mas na maioria das vezes sai uma coisa estranha que ninguém quer comer.
+        </p>
+
+        <blockquote>
+          "O melhor dashboard não é o que tem mais informação. É o que responde a pergunta certa no momento certo."
+        </blockquote>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">A regra dos 5 segundos</h2>
+
+        <p>
+          Faço um teste com todo dashboard que construo: se a pessoa olhar e não entender a mensagem principal em 5 segundos, volto pra prancheta. Pode parecer radical, mas pense assim - executivos tomam centenas de decisões por dia. Eles não têm 20 minutos pra decifrar um gráfico. Precisam bater o olho e entender: "tá bom ou tá ruim? Preciso agir ou tá de boa?"
+        </p>
+
+        <p>
+          Eu sei que isso frustra quem é apaixonado por dados (eu me incluo). A gente quer mostrar toda a riqueza da análise, todos os recortes, todas as nuances. Mas dashboard não é dissertação de mestrado. É um painel de carro: velocidade, combustível, temperatura. Se o ponteiro está no vermelho, você sabe que tem problema. Não precisa de um gráfico de dispersão pra isso.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O que funciona: três princípios que aprendi na marra</h2>
+
+        <p>
+          <strong class="text-white font-medium">Comece com a decisão, não com o dado.</strong> Antes de abrir qualquer ferramenta, sente com quem vai usar o painel e pergunte: "que decisões você precisa tomar com frequência?" Se o gerente comercial precisa decidir todo mês onde concentrar a equipe de vendas, o dashboard precisa responder exatamente isso. Nada mais, nada menos. O resto é ruído.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Menos é absurdamente mais.</strong> Um número grande e claro no centro da tela vale mais que dez gráficos apertados competindo por atenção. Cada elemento que você adiciona ao painel divide a atenção de quem está olhando. Então, antes de colocar mais um gráfico, pergunte: "se eu tirar isso, alguém vai sentir falta?" Se a resposta for "provavelmente não", tire sem dó.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Conte uma história, não jogue dados na tela.</strong> Os melhores dashboards que já vi tinham uma narrativa clara. No topo, a visão geral: "estamos bem ou estamos em perigo?" Logo abaixo, as causas: "o que está puxando o resultado pra cima ou pra baixo?" E por último, as ações: "o que precisa acontecer agora?" Tipo um jornal - manchete, contexto, e chamada pra ação.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O detalhe que ninguém fala sobre</h2>
+
+        <p>
+          Quer saber o que realmente faz um dashboard ser usado? Não é a ferramenta. Não é a cor do gráfico. Não é a animação na transição. É confiança. Se o time confia que os números ali estão corretos e atualizados, eles vão consultar todo dia. Se existe uma sombra de dúvida - "será que esse dado está certo?" - ninguém vai usar, não importa quão bonito esteja.
+        </p>
+
+        <p>
+          Por isso eu sempre recomendo colocar no rodapé do dashboard uma linha discreta com a data e hora da última atualização. É um detalhe pequeno que faz uma diferença enorme. É como a data de validade num produto - te dá segurança pra consumir sem medo.
+        </p>
+
+        <p>
+          Outra coisa: se o número parecer estranho, investigue antes de esconder. Vi empresas que "corrigiam" dados em dashboards pra parecerem melhores. É a mesma lógica de tapar o ponteiro de combustível quando ele marca que está acabando. Você não resolve o problema - só atrasa a descoberta.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O resultado quando dá certo</h2>
+
+        <p>
+          Quando um dashboard é bem feito, acontece uma coisa mágica: as reuniões ficam mais curtas. Sério. Ao invés de gastar 40 minutos olhando slides e debatendo "de onde veio esse número", a equipe bate o olho no painel, identifica o que precisa de atenção, e foca a conversa no que importa. Já vi reuniões semanais de uma hora caírem para 15 minutos. O tempo que sobra? Vai pra execução. Que é onde o resultado realmente acontece.
+        </p>
+
+        <p>
+          Dashboard bom não impressiona. Dashboard bom informa, orienta e libera as pessoas pra fazerem o trabalho de verdade. Se o seu painel virou peça de decoração, talvez seja hora de recomeçar - dessa vez, da pergunta certa.
+        </p>
+
+        <div class="mt-16 pt-8 border-t border-white/5">
+          <p class="text-neutral-500 text-base italic">
+            Se você abriu seu dashboard hoje e sentiu aquela familiaridade incômoda com o cemitério que descrevi ali em cima, pode ser um sinal. Bora trocar uma ideia sobre como transformar esses painéis em algo que as pessoas realmente queiram abrir toda manhã - igual café.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-16 glass-card p-8 md:p-12 rounded-3xl text-center">
+        <h3 class="text-2xl font-display font-light text-white mb-4">Seus dashboards precisam de uma repaginada?</h3>
+        <p class="text-neutral-400 text-sm mb-8">Vamos conversar sobre painéis que realmente orientam decisões.</p>
+        <a href="../index.html#contato" class="inline-block px-8 py-3.5 rounded-full bg-gradient-to-t from-orange-600 to-orange-500 text-[#2c1306] font-semibold text-sm shadow-[0_0_30px_-5px_rgba(249,115,22,0.4)] hover:scale-105 transition-transform">
+          Agendar conversa
+        </a>
+      </div>
+
+      <div class="mt-16 grid md:grid-cols-2 gap-6">
+        <a href="artigo2.html" class="glass-card p-6 rounded-2xl flex items-center gap-4 group hover:border-brand-500/30 transition-all">
+          <i data-lucide="arrow-left" class="w-5 h-5 text-neutral-500 group-hover:text-brand-400 group-hover:-translate-x-1 transition-all"></i>
+          <div>
+            <span class="text-xs text-neutral-500 font-mono uppercase">Artigo anterior</span>
+            <p class="text-white text-sm font-medium mt-1 group-hover:text-brand-400 transition-colors">Por que a maioria das automações falha</p>
+          </div>
+        </a>
+        <a href="artigo4.html" class="glass-card p-6 rounded-2xl flex items-center justify-between group hover:border-brand-500/30 transition-all">
+          <div>
+            <span class="text-xs text-neutral-500 font-mono uppercase">Próximo artigo</span>
+            <p class="text-white text-sm font-medium mt-1 group-hover:text-brand-400 transition-colors">Agentes autônomos na prática</p>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 text-neutral-500 group-hover:text-brand-400 group-hover:translate-x-1 transition-all"></i>
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between">
+      <span class="text-xs text-neutral-500 font-mono">&copy; 2026 Rodrigo Ferreira</span>
+      <a href="../index.html" class="text-xs text-neutral-500 hover:text-white transition-colors font-mono">Voltar ao início</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

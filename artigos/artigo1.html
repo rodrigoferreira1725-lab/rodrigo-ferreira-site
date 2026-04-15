@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como estruturar dados antes de pensar em IA | Rodrigo Ferreira</title>
+  <meta name="description" content="O primeiro passo (e frequentemente o mais ignorado) para fazer IA funcionar de verdade no seu negócio. Aprenda a organizar seus dados antes de automatizar." />
+  <meta name="author" content="Rodrigo Ferreira" />
+  <meta property="og:title" content="Como estruturar dados antes de pensar em IA | Rodrigo Ferreira" />
+  <meta property="og:description" content="O primeiro passo para fazer IA funcionar de verdade no seu negócio." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' },
+            dark: { DEFAULT: '#050505', card: '#0a0a0a', surface: '#121212' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="antialiased relative min-h-screen">
+  <div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="stars-bg absolute inset-0"></div>
+    <div class="ambient-glow-1"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-[#050505]/60 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-xl font-display font-medium text-white tracking-tight flex items-center gap-2">
+        <i data-lucide="hexagon" class="text-brand-500 w-5 h-5"></i> RF.
+      </a>
+      <a href="../index.html#blog" class="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar aos artigos
+      </a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 pt-32 pb-24">
+    <article class="max-w-3xl mx-auto px-6">
+
+      <!-- Header -->
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-widest text-brand-400 font-mono">Estratégia</span>
+          <span class="text-xs text-neutral-500 font-mono">8 min de leitura</span>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-display font-light text-white leading-tight tracking-tight mb-6">
+          Como estruturar dados <br /><em class="text-gradient not-italic">antes de pensar em IA</em>
+        </h1>
+        <p class="text-xl text-neutral-400 font-light leading-relaxed max-w-2xl">
+          O primeiro passo (e frequentemente o mais ignorado) para fazer IA funcionar de verdade no seu negócio.
+        </p>
+        <div class="mt-8 pt-8 border-t border-white/5 flex items-center gap-4">
+          <img src="../assets/images/perfil-avatar.jpg" alt="Rodrigo Ferreira"
+            class="w-12 h-12 rounded-full object-cover object-top border border-white/10"
+            onerror="this.style.display='none'">
+          <div>
+            <p class="text-white text-sm font-medium">Rodrigo Ferreira</p>
+            <p class="text-neutral-500 text-xs font-mono">Abril 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="prose-custom text-neutral-300 text-lg font-light leading-[1.85]">
+
+        <p>
+          Vou ser direto com você: a maioria das empresas que diz "querer usar IA" não tem um problema de inteligência
+          artificial. Tem um problema de dados bagunçados. É como querer cozinhar um jantar cinco estrelas com a
+          geladeira vazia e a pia cheia de louça. Pode até ter o chef mais talentoso do mundo - se não tem ingrediente,
+          não sai prato.
+        </p>
+
+        <p>
+          Eu vejo isso acontecer toda semana. Chega alguém empolgadíssimo dizendo "Rodrigo, quero colocar IA na minha
+          empresa" - e quando a gente abre o capô, os dados estão espalhados em 14 planilhas diferentes, três sistemas
+          que não se falam e um caderninho que a Dona Maria da contabilidade jura que é insubstituível. Spoiler: o
+          caderninho geralmente está mais organizado que os sistemas.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O problema que ninguém quer admitir</h2>
+
+        <p>
+          Existe uma verdade inconveniente no mundo corporativo: a gente acumula dados como quem acumula coisas em
+          gaveta. Vai jogando lá dentro, fecha, e torce para nunca precisar abrir. Aí chega o momento de tomar uma
+          decisão importante e... surpresa! Ninguém sabe onde está aquela informação de seis meses atrás. Ou pior: três
+          departamentos têm versões diferentes do mesmo número.
+        </p>
+
+        <p>
+          A IA, por mais esperta que seja, não faz mágica. Ela precisa de informação limpa, organizada e acessível. Se
+          você alimenta um sistema inteligente com dados ruins, sabe o que sai do outro lado? Decisões ruins. Só que
+          agora com um selo de "recomendação da inteligência artificial" - o que, convenhamos, é pior do que não ter
+          nada.
+        </p>
+
+        <blockquote>
+          "Dados ruins com IA não viram dados bons. Viram bobagens sofisticadas."
+        </blockquote>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O que "estruturar dados" realmente significa</h2>
+
+        <p>
+          Calma, não precisa sair correndo achando que vai ter que refazer tudo do zero. Estruturar dados é basicamente
+          responder a três perguntas simples:
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">1. Onde estão as informações importantes?</strong><br />
+          Parece bobo, mas é o passo mais subestimado. Em muitas empresas, informação crítica está presa na cabeça de
+          uma pessoa, num e-mail de 2019 ou num arquivo chamado "planilha_final_v3_AGORA_VAI_de_verdade.xlsx". O
+          primeiro passo é mapear: o que a gente tem, onde está e quem cuida.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">2. Esses dados conversam entre si?</strong><br />
+          De nada adianta ter os dados perfeitos de vendas se eles não se conectam com os dados de estoque. É como ter
+          um GPS que mostra as ruas mas não sabe onde tem trânsito. Tecnicamente funciona, na prática te deixa parado.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">3. A gente confia no que está ali?</strong><br />
+          Essa é a pergunta que dói. Quantas vezes você já olhou um relatório e pensou "isso não pode estar certo"? Se a
+          equipe não confia nos próprios números, não existe IA no mundo que resolva. Antes de automatizar, é preciso
+          validar.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O caminho que funciona (testado e aprovado)</h2>
+
+        <p>
+          Depois de participar de dezenas de projetos assim, percebi que o caminho mais eficiente tem quatro etapas - e
+          nenhuma delas envolve comprar software novo ou contratar um time de 15 pessoas.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Primeiro: faça um inventário honesto.</strong> Sente com as
+          pessoas-chave de cada área e pergunte: "que informação você usa todo dia e de onde ela vem?" As respostas vão
+          te surpreender. Geralmente 80% do valor está em 20% dos dados. Foque nesses.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Segundo: elimine os buracos mais óbvios.</strong> Não tente resolver
+          tudo de uma vez. Encontre os três maiores problemas (dados duplicados, informações desatualizadas, planilhas
+          que ninguém entende) e resolva esses primeiro. Vitórias rápidas geram confiança.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Terceiro: crie um fluxo que se mantenha.</strong> De nada adianta
+          limpar a casa uma vez se ninguém vai mantê-la limpa. Defina regras simples: quem atualiza o quê, com que
+          frequência, e onde fica registrado. Sem complicação.
+        </p>
+
+        <p>
+          <strong class="text-white font-medium">Quarto: agora sim, pense na IA.</strong> Quando a fundação está sólida,
+          aí sim vale trazer a camada inteligente. E o legal é que, nesse ponto, o resultado aparece rápido - porque a
+          IA finalmente tem material decente para trabalhar.
+        </p>
+
+        <h2 class="text-2xl md:text-3xl font-display font-light text-white">O resultado real</h2>
+
+        <p>
+          Já vi empresa economizar meses de retrabalho simplesmente porque parou para organizar a casa antes de
+          automatizar. Parece contraintuitivo - "como gastar tempo organizando é mais rápido?" - mas é. Porque cada
+          decisão errada baseada em dado ruim custa tempo, dinheiro e credibilidade.
+        </p>
+
+        <p>
+          A IA é uma ferramenta incrível. Mas ferramenta boa em mão despreparada não constrói nada - no máximo, faz um
+          estrago bonito. Organize primeiro, automatize depois. Seu eu do futuro vai te agradecer.
+        </p>
+
+        <div class="mt-16 pt-8 border-t border-white/5">
+          <p class="text-neutral-500 text-base italic">
+            Se esse assunto te despertou alguma inquietação (ou uma vontade louca de abrir suas planilhas e chorar um
+            pouquinho), talvez seja hora de uma conversa. Sem compromisso, sem PowerPoint de 78 slides. Só uma troca
+            honesta para entender se faz sentido trabalharmos juntos.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA bottom -->
+      <div class="mt-16 glass-card p-8 md:p-12 rounded-3xl text-center">
+        <h3 class="text-2xl font-display font-light text-white mb-4">Gostou da leitura?</h3>
+        <p class="text-neutral-400 text-sm mb-8">Vamos conversar sobre como organizar os dados da sua empresa.</p>
+        <a href="../index.html#contato"
+          class="inline-block px-8 py-3.5 rounded-full bg-gradient-to-t from-orange-600 to-orange-500 text-[#2c1306] font-semibold text-sm shadow-[0_0_30px_-5px_rgba(249,115,22,0.4)] hover:scale-105 transition-transform">
+          Agendar conversa
+        </a>
+      </div>
+
+      <!-- Nav articles -->
+      <div class="mt-16 grid md:grid-cols-2 gap-6">
+        <div></div>
+        <a href="artigo2.html"
+          class="glass-card p-6 rounded-2xl flex items-center justify-between group hover:border-brand-500/30 transition-all">
+          <div>
+            <span class="text-xs text-neutral-500 font-mono uppercase">Próximo artigo</span>
+            <p class="text-white text-sm font-medium mt-1 group-hover:text-brand-400 transition-colors">Por que a
+              maioria das automações falha</p>
+          </div>
+          <i data-lucide="arrow-right"
+            class="w-5 h-5 text-neutral-500 group-hover:text-brand-400 group-hover:translate-x-1 transition-all"></i>
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between">
+      <span class="text-xs text-neutral-500 font-mono">&copy; 2026 Rodrigo Ferreira</span>
+      <a href="../index.html" class="text-xs text-neutral-500 hover:text-white transition-colors font-mono">Voltar ao início</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
