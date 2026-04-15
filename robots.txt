@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rodrigoferreira.com.br/sitemap.xml
+Sitemap: https://rodrigoferreira-ia.com.br/sitemap.xml
